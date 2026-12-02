@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bush Break Deal Finder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#000;--mu:#6b7280;--bd:#e5e7eb;--pu:#7c3aed;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:680px;margin:0 auto;padding:28px 18px}
+h1{margin:0 0 4px;font-size:1.35rem;font-weight:700;letter-spacing:-.02em}
+.sub{color:var(--mu);margin:0 0 22px;font-size:.85rem}
+.panel{display:grid;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--bd)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label,.lb{display:grid;gap:6px;font-size:.75rem;font-weight:500;color:var(--mu)}
+input,select,button{font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:9px 11px;min-width:0;width:100%;outline:none}
+input:focus,select:focus{border-color:var(--pu);box-shadow:0 0 0 3px rgba(124,58,237,.15)}
+::selection{background:var(--pu);color:#fff}
+input[type=range]{padding:0;border:0;accent-color:var(--pu);height:20px}
+.dates{display:flex}
+.dates input{border-radius:0;margin:0}
+.dates input+input{margin-left:-1px}
+.dates input:first-child{border-radius:8px 0 0 8px}
+.dates input:last-child{border-radius:0 8px 8px 0}
+.dates input:focus{position:relative;z-index:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{width:auto;padding:5px 12px;border-radius:99px;font-size:.8rem;cursor:pointer}
+.chips button{transition:background .15s,border-color .15s,color .15s}
+.chips button:hover{border-color:var(--pu);color:var(--pu)}
+.chips button[aria-pressed=true]{background:var(--pu);color:#fff;border-color:var(--pu)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--pu);outline-offset:2px}
+#rs{width:auto;justify-self:start;cursor:pointer;border:0;padding:0;color:var(--mu);text-decoration:underline;background:none;font-size:.8rem}
+#n{margin:16px 0 4px;color:var(--mu);font-size:.8rem}
+.card{padding:16px 0;border-bottom:1px solid var(--bd)}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.card h3{margin:0;font-size:1rem;font-weight:600;letter-spacing:-.01em}
+.d{font-weight:700;font-size:1rem;white-space:nowrap}
+.meta{color:var(--mu);font-size:.82rem;margin-top:2px}
+.pr{color:var(--fg);font-weight:600}
+.tiers{margin-top:8px;display:grid;gap:6px}
+.tier{padding:7px 10px;background:#f9fafb;border:1px solid var(--bd);border-radius:8px;font-size:.81rem}
+.tier-top{display:flex;justify-content:space-between;gap:8px;font-weight:600;color:var(--fg)}
+.tier-sub{color:var(--mu);font-size:.78rem;margin-top:1px}
+.card a{display:inline-block;margin-top:9px;color:var(--fg);font-size:.82rem;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#rs:hover,.card a:hover{color:var(--pu)}
+.card a:active,#rs:active{color:var(--pu)}
+.card:active h3{color:var(--pu)}
+input,select{transition:border-color .2s,box-shadow .2s}
+@keyframes genie{0%{opacity:0;transform:translateY(18px) scale(.94,.86);filter:blur(8px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
+.card{transform-origin:50% 0;animation:genie .55s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0)*35ms)}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.1,.88)}65%{transform:scale(.96,1.06)}100%{transform:scale(1)}}
+.chips button{transition:background .2s,border-color .2s,color .2s,transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
+.chips button:active{transform:scale(.93)}
+.chips button[aria-pressed=true]{background:linear-gradient(180deg,#8b5cf6,#7c3aed);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 14px rgba(124,58,237,.3);animation:pop .45s cubic-bezier(.34,1.56,.64,1)}
+#fab{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);transform:translate(-50%,24px) scale(.9);opacity:0;pointer-events:none;display:flex;align-items:center;gap:12px;padding:7px 7px 7px 16px;border-radius:99px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.14),0 1px 3px rgba(0,0,0,.08);font-size:.82rem;font-weight:500;white-space:nowrap;z-index:20;transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .3s}
+#fab.on{transform:translate(-50%,0) scale(1);opacity:1;pointer-events:auto}
+#up{width:auto;border:0;border-radius:99px;padding:7px 14px;background:linear-gradient(180deg,#8b5cf6,#7c3aed);color:#fff;font-size:.8rem;font-weight:600;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 12px rgba(124,58,237,.35);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+#up:active{transform:scale(.92)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+footer{color:var(--mu);font-size:.72rem;margin:24px 0 0}
+</style></head><body><div class="w">
+<h1>Bush Break Deals</h1>
+<p class="sub">South African specials from BushBreaks, filterable. Updated 2 Dec 2026.</p>
+<div class="panel">
+<input id="q" type="search" placeholder="Search lodge name…">
+<div class="lb">Travel dates<div class="dates"><input type="date" id="a" aria-label="Travel from"><input type="date" id="b" aria-label="Travel to"></div></div>
+<div class="lb">Region<div class="chips" id="rg"></div></div>
+<div class="row"><label>Min discount: <b id="mdv">0%</b><input type="range" id="md" min="0" max="70" step="5" value="0"></label><label>Max price (R)<input type="number" id="mp" placeholder="any" step="500" min="0"></label></div>
+<div class="row"><label>Deal type<select id="ty"></select></label>
+<label>Sort by<select id="so"><option value="dd">Discount: high → low</option><option value="pl">Price: low → high</option><option value="ph">Price: high → low</option><option value="end">Ending soonest</option><option value="st">Available soonest</option><option value="nm">Name A–Z</option></select></label></div>
+<button id="rs">Reset</button>
+</div>
+<div id="n"></div><main id="list"></main>
+<div id="fab"><span id="fc"></span><button id="up" type="button">Filters ↑</button></div>
+<footer>Prices are the “from” rates shown on BushBreaks at the time of the snapshot, and discounts are as advertised there. Last-minute deals only apply to stays within the stated booking window. “SADC” specials are priced for SADC-region residents, so check with BushBreaks that your permanent residency qualifies. Always confirm rates and availability with BushBreaks before booking. This page is unofficial and not affiliated with BushBreaks.</footer>
+</div>
+<script>
+const R={EC:'Eastern Cape',FS:'Free State',GK:'Greater Kruger',GP:'Gauteng',KZ:'KwaZulu-Natal',LP:'Limpopo',MP:'Mpumalanga',NW:'North West',WC:'Western Cape'};
+// [name, region, from-price, discount%, start yymmdd, end yymmdd, last-minute window (days, 0 = none), note, slug override]
+const D=[
+["Honeyguide Ranger Camp","LP",1867,47,"270406","270930",0,"3-night special"],
+["Woodbury Tented Camp","EC",2419,54,"270501","270930",0],
+["Twelve Apostles","WC",2677,54,"261201","261219",0],
+["Little Mongena Tented Camp","GP",3074,42,"261201","271130",14,"Min 2 nights"],
+["Mabula Game Lodge","LP",3074,45,"261112","270331",0,"Midweek (Sun–Thu), excl. peak"],
+["Mongena Private Game Lodge","GP",3074,42,"261201","271130",14,"Min 2 nights"],
+["The Oyster Box","KZ",3123,35,"260928","261218",0],
+["Safari Plains","LP",3199,57,"261112","270331",0,"Min-night stays over peak"],
+["Mziki Safari Lodge","NW",3223,31,"270105","271220",14,"Excl. peak"],
+["Kosi Forest Lodge","KZ",3250,30,"260701","261231",7],
+["Rhino Ridge Safari Lodge","KZ",3255,30,"270501","270630",7],
+["Kwafubesi Tented Safari","LP",3429,42,"261112","270331",0,"Midweek (Sun–Thu), excl. peak"],
+["Kuzuko Lodge","EC",3440,55,"261201","261219",0,"3-night special"],
+["Jembisa Bush Home","LP",3500,51,"261201","261218",60,"Min 2 nights"],
+["Africa on Foot Camp","GK",3631,43,"270101","270228",0,"3-night special"],
+["Oceana Beach & Wildlife Reserve","EC",3680,47,"261101","261219",0],
+["Ants Hill","LP",3700,43,"260110","270109",0],
+["Ants Nest","LP",3700,33,"260110","270109",0],
+["Ekuthuleni Lodge","LP",3730,53,"260111","261219",30,"Min 2 nights"],
+["Tshwene Lodge","LP",3730,53,"260111","261219",30,"Min 2 nights"],
+["Ivory Tree Game Lodge","NW",3772,38,"261006","270331",0,"Excl. peak"],
+["Chisomo Safari Camp","LP",3810,53,"260101","261231",0],
+["Shiduli Private Game Lodge","LP",3810,49,"260101","261231",0],
+["Thanda Tented Camp","KZ",3899,35,"261024","261218",0],
+["Pafuri Camp","GK",3940,53,"260601","270331",0,"Family: 1st child free; 2nd child R1,600/night","pafuri-tented-camp"],
+["Tambuti Lodge","NW",4230,35,"260116","261215",14],
+["Becks Safari Lodge","LP",4280,63,"260101","261231",0],
+["Kuname Lodge","LP",4280,62,"260101","261231",0],
+["River Safari Lodge","LP",4280,56,"260101","261231",0],
+["Camp Shonga","GK",4286,59,"261201","261231",0],
+["Nkomazi Tented Lodge","MP",4310,35,"261101","261214",90],
+["Nungubane Game Lodge","LP",4514,37,"261111","261231",0,"Year-end special"],
+["Shishangeni Private Lodge","GK",4572,56,"261201","261231",0],
+["Tangala Safari Camp","GK",4615,33,"261201","270228",0,"3-night special, excl. peak"],
+["Clifftop Exclusive Safari Hideaway","LP",4752,51,"261112","270331",0,"Midweek (Sun–Thu), excl. peak"],
+["Bushmans Kloof Main Lodge","WC",4863,34,"270401","270831",0],
+["Garonga Safari Camp","GK",4920,47,"260308","261215",30,"Min 2 nights"],
+["Tau Game Lodge","NW",4950,55,"261101","261220",14],
+["Nyati Safari Lodge","GK",4999,47,"261005","261218",0],
+["Motswiri Private Safari Lodge","NW",5090,45,"260101","261215",14,"Min 2 nights"],
+["Thonga Beach Lodge","KZ",5124,30,"270501","270630",7],
+["Camp Shawu","GK",5143,53,"261201","261231",0],
+["Plains Camp @ Rhino Walking Safaris","GK",5160,46,"261101","270228",21,"Min 2 nights"],
+["Rhino Post Safari Lodge","GK",5160,46,"261101","270228",21,"Min 2 nights"],
+["Samara Karoo Reserve","EC",5267,74,"261101","261220",0,"3-night special"],
+["Makakatana Bay Lodge","KZ",5500,37,"260301","261220",30],
+["Impodimo Game Lodge","NW",5800,51,"260801","261215",14],
+["Hoyo Hoyo Safari Lodge","GK",5831,44,"261112","270331",0,"Min-night stays apply"],
+["Tshukudu Bush Lodge","NW",5850,34,"260701","270423",0,"Excl. peak"],
+["Baobab Ridge","GK",6000,45,"261101","261215",14,"Min 2 nights"],
+["Madikwe Safari Lodge – Lelapa Lodge","NW",6000,63,"260701","261219",45,"","madikwe-safari-lodge"],
+["Thanda Safari Lodge","KZ",6477,35,"260601","261218",0],
+["Imbali Safari Lodge","GK",6479,51,"261112","270331",0,"Min-night stays apply"],
+["Marataba Mountain Lodge","LP",6495,68,"261001","270331",0,"Excl. peak"],
+["Marataba Safari Lodge","LP",6495,68,"261001","270331",0,"Excl. peak"],
+["Makweti Safari Lodge","LP",6500,31,"260101","261231",21,"Min 2 nights"],
+["Mantis Founders Lodge","EC",6700,46,"260901","261219",45,"Min 2 nights"],
+["Simbavati River Lodge","GK",6750,50,"260601","261220",30,"Min 2 nights"],
+["Simbavati River Lodge","GK",7500,45,"270104","270227",0,"SADC special, incl. HDS transfers"],
+["Siviti","GK",6800,67,"260801","261215",30,"Sun–Thu only"],
+["Misava Safari Camp","GK",6875,50,"260301","270228",30],
+["Leopard Mountain Safari Lodge","KZ",6995,34,"261020","261231",21,"","leopard-mountain"],
+["Last Word Kitara","GK",7000,64,"260901","261215",0,"3-night special","the-last-word-kitara"],
+["Rhulani Safari Lodge","NW",7010,47,"261201","261219",0,"3-night special"],
+["&Beyond Phinda Mountain Lodge","KZ",7250,55,"260910","261220",0,"SADC special, min 2 nights"],
+["Nottens Bush Camp","GK",7500,41,"260101","261231",0],
+["&Beyond Phinda Zuka Lodge","KZ",7600,52,"260910","261220",0,"SADC special, min 2 nights"],
+["Shamwari Bayethe Tented Lodge","EC",7600,64,"261001","261219",30,"Min 2 nights"],
+["Shamwari Long Lee Manor","EC",7600,64,"261001","261219",30,"Min 2 nights"],
+["Fifty Seven Waterberg","LP",7658,39,"260901","270131",0],
+["Kapama River Lodge","GK",7700,49,"260701","261219",21],
+["Kapama Southern Camp","GK",7700,49,"260701","261219",21],
+["Kwandwe Private Game Reserve","EC",7900,56,"260501","261215",28,"Min 2 nights"],
+["Simbavati Amani","GK",7975,50,"260801","261220",30,"Min 2 nights","amani-safari-camp"],
+["Simbavati Amani","GK",8773,45,"270104","270227",0,"SADC special, incl. HDS transfers","amani-safari-camp"],
+["Thornybush Game Lodge","GK",8000,60,"261001","261218",30,"Min 2 nights"],
+["Shamwari Eagles Crag","EC",8150,64,"261001","261219",30,"Min 2 nights"],
+["Kapama Buffalo Camp","GK",8200,49,"260701","261219",21],
+["&Beyond Phinda Forest Lodge","KZ",8220,55,"260910","261220",0,"SADC special, min 2 nights"],
+["Grootbos Forest Lodge","WC",8450,49,"261101","261215",0],
+["Jabulani Safari","GK",8500,66,"260801","261215",14,"Min 2 nights"],
+["Madikwe Hills Private Game Lodge","NW",8500,56,"260101","261231",35,"Min 2 nights (Fri & Sat)"],
+["Jaci’s Private Lodge","NW",8663,45,"260701","261218",60],
+["Kishindo Tiger Canyon Private Game Reserve","FS",8900,49,"261001","271031",42,"Min 2 nights","tiger-canyon-private-game-reserve"],
+["Last Word Madikwe Bush House","NW",8900,34,"260801","261215",0,"3-night special","the-bush-house"],
+["&Beyond Ngala Safari Lodge","GK",8945,53,"260910","261220",0,"SADC special, min 2 nights"],
+["Etali Safari Lodge","NW",9000,51,"260701","261215",42,"Min 2 nights"],
+["Serondella Lodge","GK",9000,67,"260108","261218",30],
+["Savanna Private Game Reserve","GK",9130,57,"261101","261220",30,"Min 3 nights"],
+["Hamiltons Tented Camp","GK",9410,48,"261112","270331",0,"Min-night stays apply"],
+["Kruger Shalati","GK",9550,35,"260910","261215",0,"Summer special; closed 7 Jan–4 Apr 2027"],
+["&Beyond Phinda Rock Lodge","KZ",9710,57,"260910","261220",0,"SADC special, min 2 nights"],
+["Lion Sands Narina Lodge","GK",9895,69,"261001","270331",0,"Excl. peak"],
+["Lion Sands Tinga Lodge","GK",9895,69,"261001","270331",0,"Excl. peak"],
+["Simbavati Hilltop Lodge","GK",10200,50,"260601","261220",30,"Min 2 nights"],
+["Simbavati Hilltop Lodge","GK",11250,45,"270104","270227",0,"SADC special, incl. HDS transfers"],
+["Gorah Elephant Camp","EC",10350,40,"260901","261217",0],
+["Simbambili Game Lodge","GK",10500,61,"261001","261218",30,"Min 2 nights"],
+["Thornybush Saseka Tented Camp","GK",10500,63,"261001","261218",30,"Min 2 nights"],
+["Lukimbi Safari Lodge","GK",11000,32,"261116","261219",90,"Min 2 nights"],
+["&Beyond Phinda Vlei Lodge","KZ",11600,48,"260910","261220",0,"SADC special, min 2 nights"],
+["Lion Sands River Lodge","GK",11845,55,"261101","270331",0,"Excl. peak"],
+["Dulini Leadwood","GK",12000,65,"260801","261231",30,"Min 3 nights","dulini-leadwood-lodge"],
+["Dulini Moya","GK",12000,65,"260801","261231",30,"Min 3 nights"],
+["Dulini River","GK",12000,65,"260801","261231",30,"Min 3 nights","dulini-river-lodge"],
+["Leopard Hills","GK",12222,54,"260108","261220",21,"Min 2 nights (Fri–Sat)"],
+["Sabi Sabi Bush Lodge","GK",15500,42,"260601","261215",21],
+["Sabi Sabi Selati Camp","GK",15500,46,"260601","261215",21],
+["MalaMala Main Camp","GK",16960,35,"260110","261215",21],
+["Sabi Sabi Little Bush Camp","GK",17800,41,"260601","261215",21],
+["Chitwa Chitwa Suites","GK",20000,30,"260115","261215",30,"","chitwa-chitwa"],
+["Lion Sands Ivory Lodge","GK",22500,51,"260601","261219",60],
+["Sabi Sabi Earth Lodge","GK",23300,42,"260601","261215",21],
+["Shamwari Riverdene Family Lodge","EC",32000,59,"261001","261219",30,"Per room, max 4 guests; min 2 nights"],
+["Jacis Sabi House","GK",36000,42,"260101","261231",21,"1–6 guests"],
+["Umzolozolo Safari Lodge","KZ",3751,22,"260120","261210",0,"Midweek (Sun–Thu), excl. peak"],
+["Buhala Lodge","GK",3514,14,"261001","270930",0],
+["Kwa Maritane Bush Lodge","NW",2772,0,"260106","261211",0,"Excl. peak"]
+];
+const T=new Date();T.setHours(0,0,0,0);const DAY=864e5;
+const pd=s=>new Date(2000+ +s.slice(0,2),+s.slice(2,4)-1,+s.slice(4));
+const deals=D.map(([n,r,p,d,s,e,lm,note,slug])=>{
+  const o={n,r,p,d,lm,note:note||'',s:pd(s),e:pd(e)};
+  o.slug=slug||n.toLowerCase().replace(/[’'&@–]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  o.ws=new Date(Math.max(o.s,T));o.we=lm?new Date(Math.min(o.e,+T+lm*DAY)):o.e;
+  o.t=lm?'Last minute':/SADC/.test(o.note)?'SADC special':/midweek/i.test(o.note)?'Midweek':/3-night/i.test(o.note)?'3-night special':'Standard';
+  return o;}).filter(o=>o.ws<=o.we);
+const $=id=>document.getElementById(id);
+const fmt=d=>d.toLocaleDateString('en-ZA',{day:'numeric',month:'short',year:'numeric'});
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const sel=new Set();
+const regs=[...new Set(deals.map(o=>o.r))].sort((a,b)=>R[a].localeCompare(R[b]));
+$('rg').innerHTML=regs.map(r=>`<button type="button" data-r="${r}" aria-pressed="false">${R[r]}</button>`).join('');
+$('rg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=b.dataset.r;sel.has(r)?sel.delete(r):sel.add(r);b.setAttribute('aria-pressed',sel.has(r));render();};
+const types=[...new Set(deals.map(o=>o.t))];
+$('ty').innerHTML='<option value="">All types</option>'+types.map(t=>`<option>${t}</option>`).join('');
+const inp=s=>s?new Date(s+'T00:00:00'):null;
+function render(){
+  const a=inp($('a').value),b=inp($('b').value),md=+$('md').value,mp=+$('mp').value,ty=$('ty').value,q=$('q').value.trim().toLowerCase();
+  $('mdv').textContent=md+'%';
+  const L=deals.filter(o=>(!sel.size||sel.has(o.r))&&o.d>=md&&(!mp||o.p<=mp)&&(!ty||o.t===ty)&&(!q||o.n.toLowerCase().includes(q))&&(!a||o.we>=a)&&(!b||o.ws<=b));
+  const map=new Map();
+  for(const o of L){
+    const key=o.slug+'|'+o.r;
+    if(!map.has(key))map.set(key,{n:o.n,r:o.r,slug:o.slug,items:[]});
+    map.get(key).items.push(o);
+  }
+  const groups=[...map.values()].map(g=>{
+    g.items.sort((x,y)=>x.ws-y.ws||x.p-y.p);
+    g.maxD=Math.max(...g.items.map(x=>x.d));
+    g.minP=Math.min(...g.items.map(x=>x.p));
+    g.maxP=Math.max(...g.items.map(x=>x.p));
+    g.minEnd=Math.min(...g.items.map(x=>+x.we));
+    g.minStart=Math.min(...g.items.map(x=>+x.ws));
+    return g;
+  });
+  const so=$('so').value;
+  groups.sort({
+    dd:(x,y)=>y.maxD-x.maxD||x.minP-y.minP,
+    pl:(x,y)=>x.minP-y.minP,
+    ph:(x,y)=>y.maxP-x.maxP,
+    end:(x,y)=>x.minEnd-y.minEnd,
+    st:(x,y)=>x.minStart-y.minStart,
+    nm:(x,y)=>x.n.localeCompare(y.n)
+  }[so]);
+  const msg=L.length+' deal'+(L.length==1?'':'s')+' across '+groups.length+' lodge'+(groups.length==1?'':'s');
+  $('n').textContent=msg;$('fc').textContent=msg;
+  $('list').innerHTML=groups.map((g,i)=>{
+    const single=g.items.length===1;
+    const o=g.items[0];
+    const body=single
+      ?`<div class="meta">${R[g.r]} · <span class="pr">From R${o.p.toLocaleString('en-ZA')}</span></div>
+<div class="meta">${o.lm?'Stays now to '+fmt(o.we):fmt(o.ws)+' – '+fmt(o.we)}</div>
+<div class="meta">${[o.t,o.lm?'Book within '+o.lm+' days of stay':'',o.note].filter(Boolean).map(esc).join(' · ')}</div>`
+      :`<div class="meta">${R[g.r]} · <span class="pr">From R${g.minP.toLocaleString('en-ZA')}</span> · ${g.items.length} date windows</div>
+<div class="tiers">${g.items.map(x=>`<div class="tier"><div class="tier-top"><span>${x.lm?'Stays now to '+fmt(x.we):fmt(x.ws)+' – '+fmt(x.we)}</span><span>From R${x.p.toLocaleString('en-ZA')}${x.d?' (−'+x.d+'%)':''}</span></div><div class="tier-sub">${[x.t,x.lm?'Book within '+x.lm+' days of stay':'',x.note].filter(Boolean).map(esc).join(' · ')}</div></div>`).join('')}</div>`;
+    return `<article class="card" style="--i:${Math.min(i,10)}"><div class="top"><h3>${esc(g.n)}</h3><span class="d">${g.maxD?(single?'−'+g.maxD+'%':'Up to −'+g.maxD+'%'):''}</span></div>
+${body}
+<a href="https://www.bushbreaks.co.za/listing/${g.slug}" target="_blank" rel="noopener">View deal ↗</a></article>`;
+  }).join('')||'<p class="meta">No deals match. Try loosening a filter.</p>';
+}
+['q','a','b','md','mp','ty','so'].forEach(i=>$(i).addEventListener('input',render));
+$('rs').onclick=()=>{['q','a','b','mp','ty'].forEach(i=>$(i).value='');$('md').value=0;$('so').value='dd';sel.clear();document.querySelectorAll('#rg button').forEach(b=>b.setAttribute('aria-pressed','false'));render();};
+render();
+new IntersectionObserver(([e])=>$('fab').classList.toggle('on',!e.isIntersecting)).observe(document.querySelector('.panel'));
+$('up').onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+</script></body></html>
